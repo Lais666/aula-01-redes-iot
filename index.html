@@ -6,6 +6,34 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 01 — O que é uma rede? | Arquitetura de Redes com IoT</title>
 <link rel="stylesheet" href="deck/deck.css?v=3">
+<link rel="stylesheet" href="motion.css?v=1">
+<style>
+  .it { position:absolute; }
+  .dv { position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; font:700 20px/1.15 var(--txt); text-align:center; transition:transform .3s var(--ease), background .3s, border-color .3s, box-shadow .3s, opacity .3s, filter .3s; }
+  .dv span { font-size:44px; line-height:1.1; }
+  .dv small { font:600 15px/1.2 var(--mono); color:var(--tinta2); }
+  button.dv { cursor:pointer; color:var(--tinta); }
+  .dv.on { background:var(--acento); border-color:var(--acento); color:#fff; box-shadow:0 0 0 10px rgba(10,138,148,.18); }
+  .dv.on small { color:#e8fbfc; }
+  .dv.ok { background:#e3f6ee; border-color:#14a06a; }
+  .dv.dorme { filter:grayscale(1); opacity:.55; }
+  .dv.dorme::after { display:none; }
+  .fio2 { position:absolute; border-radius:3px; transform-origin:0 50%; }
+  .msg { position:absolute; font:600 26px/1.35 var(--txt); color:var(--tinta); }
+  .msg b { color:var(--acento); }
+  .linha-b { display:flex; gap:12px; flex-wrap:wrap; }
+  .linha-b .btn { width:auto; margin:0; padding:16px 20px; font-size:22px; }
+  .balao { position:absolute; z-index:7; padding:10px 16px; background:#fff; border:3px solid var(--tinta); border-radius:16px 16px 16px 4px; font:700 20px/1.2 var(--txt); white-space:nowrap; box-shadow:0 10px 20px -8px rgba(0,0,0,.3); pointer-events:none; }
+  #capa .vis { left:960px; top:200px; width:560px; height:600px; }
+  #casa .area { left:96px; top:250px; width:900px; height:540px; }
+  #casa .lado { left:1060px; top:280px; width:444px; }
+  .contador { font:400 150px/1 var(--tit); color:var(--acento); }
+  #cs .col-vis, #p2p .col-vis { left:880px; top:270px; width:624px; height:520px; }
+  #cam2 .pred { top:280px; width:380px; height:420px; }
+  #cam2 .msg { left:96px; top:715px; width:1408px; text-align:center; font-size:25px; }
+  #iotv .area { left:96px; top:250px; width:1408px; height:450px; }
+  #iotv .msg { left:96px; top:712px; width:1408px; font-size:24px; }
+</style>
 <style>
   body { --acento:#0A8A94; --acento2:#C26A00; }
   .bgimg { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
@@ -26,9 +54,9 @@
   .col-img { left:880px; top:280px; width:624px; height:520px; }
   .col-img img { width:100%; height:100%; object-fit:cover; }
 
-  .def { left:96px; top:300px; width:1408px; font:600 54px/1.3 var(--txt); }
+  .def { left:96px; top:280px; width:1408px; font:600 46px/1.3 var(--txt); }
   .def mark { background:linear-gradient(transparent 60%, rgba(10,138,148,.28) 0); color:inherit; }
-  .ana { top:560px; width:440px; }
+  .ana { position:absolute; top:480px; width:440px; }
   .grade3 { left:96px; top:300px; width:1408px; }
   .grade3 .card p, .grade2 .card p { font-size:24px; }
 
@@ -84,8 +112,7 @@
 
   <!-- 1 CAPA -->
   <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
-    <img class="bgimg zoom" src="img/capa.png" alt="" onerror="this.remove()">
-    <div class="veu"></div>
+    <div class="vis it" id="cpVis"></div>
     <div class="olho en" style="--d:100">// AULA 01 · ARQUITETURA DE REDES COM IOT</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>TUDO ESTÁ</span><span class="en destaque" style="--d:400">CONECTADO</span></h1>
     <p class="sub en" style="--d:650">O que é uma rede, como as coisas “conversam” e onde entra a Internet das Coisas.</p>
@@ -95,7 +122,13 @@
   <!-- 2 GANCHO -->
   <section class="slide" id="gancho" data-nome="Pergunta">
     <div class="pergunta"><span class="en">Quantas coisas</span><br><span class="en" style="--d:200">na sua casa estão</span><br><em class="en carimbo" style="--d:500">na internet?</em></div>
-    <p class="rodape" data-s="1">Celular, TV, videogame, câmera, lâmpada, até geladeira… Pense rápido e chute um número! 🤔</p>
+    <p class="rodape" style="top:680px" data-s="1">Celular, TV, videogame, câmera, lâmpada, até geladeira… Pense rápido e chute um número! 🤔</p>
+  </section>
+
+  <section class="slide" id="casa" data-nome="Sua casa conectada">
+    <header class="cab"><span class="cod">// interativo · ligue as coisas no Wi-Fi</span><h2 class="tit enx">Sua casa é uma rede! 🏠</h2></header>
+    <div class="it area" id="caArea"><svg width="900" height="540" style="position:absolute;left:0;top:0"><polygon points="450,8 892,170 8,170" fill="#fff6e8" stroke="#1d1d1b" stroke-width="5" stroke-linejoin="round"/><rect x="40" y="170" width="820" height="362" rx="10" fill="#fff" stroke="#1d1d1b" stroke-width="5"/></svg></div>
+    <div class="it lado"><div style="font:700 22px var(--mono);color:var(--acento2)">CONECTADOS</div><div class="contador" id="caN">0</div><p class="msg" id="caMsg" style="position:relative;margin:10px 0 0">👈 Clique nas coisas da casa para <b>ligar no Wi-Fi</b>.</p></div>
   </section>
 
   <!-- 3 NUMEROS -->
@@ -106,7 +139,7 @@
       <div class="card canto pop" style="--d:250"><div class="icw" data-ic="raio"></div><b style="font:400 96px/1 var(--tit);color:var(--acento2)" data-conta="21">0<small> bi</small></b><p>de “coisas” IoT conectadas em 2025 (sensores, câmeras, relógios…)</p></div>
       <div class="card canto pop" style="--d:400"><div class="icw" data-ic="celular"></div><b style="font:400 96px/1 var(--tit);color:var(--acento)" data-conta="3">0<small>+</small></b><p>dispositivos conectados por pessoa, em média, nos países conectados</p></div>
     </div>
-    <p class="rodape" style="top:780px;font-size:22px" data-s="1">Fontes: ITU/ONU (2024), IoT Analytics (2025), Cisco Annual Internet Report. Números arredondados.</p>
+    <p class="rodape" style="top:740px;font-size:22px" data-s="1">Fontes: ITU/ONU (2024), IoT Analytics (2025), Cisco Annual Internet Report. Números arredondados.</p>
   </section>
 
   <!-- 4 O QUE É REDE -->
@@ -150,7 +183,7 @@
       <p data-s="1"><b>Cliente</b> = quem pede (seu celular).<br><b>Servidor</b> = computador potente que responde (o da Netflix).</p>
       <p data-s="2">Exemplos: Netflix, Instagram, Google, a Alexa falando com a nuvem.</p>
     </div>
-    <figure class="foto col-img zoom" style="--d:300;margin:0"><img src="img/cliente-servidor.png" alt="" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--acento),var(--tinta))';this.remove()"><span class="tag">restaurante = cliente-servidor</span></figure>
+    <div class="it col-vis" id="csVis"><div class="linha-b" style="position:absolute;left:0;top:446px"><button class="btn" id="csF">🎬 Pedir um filme</button><button class="btn" id="csT">🍽️ Todos pedem!</button></div></div>
   </section>
 
   <!-- 8 P2P -->
@@ -161,7 +194,7 @@
       <p data-s="1">No <b>P2P</b> (par-a-par), cada aparelho <b>pede e entrega</b> ao mesmo tempo.</p>
       <p data-s="2">Exemplos: Torrent, Bluetooth entre celulares, Nearby Share/AirDrop.</p>
     </div>
-    <figure class="foto col-img zoom" style="--d:300;margin:0"><img src="img/p2p.png" alt=""><span class="tag">roda de amigos = P2P</span></figure>
+    <div class="it col-vis" id="ppVis"><p class="msg" style="left:0;top:450px;width:624px;font-size:22px;text-align:center">👆 Clique num amigo: ele manda figurinha <b>direto</b> para outro!</p></div>
   </section>
 
   <!-- 9 REDE VIVA (interativo) -->
@@ -226,6 +259,14 @@
     <p class="rodape" style="left:970px;top:640px;width:534px;font-size:26px" data-s="4">Vamos aprofundar isso na aula de <b>TCP/IP</b>! 🔜</p>
   </section>
 
+  <section class="slide" id="cam2" data-nome="Camadas em ação">
+    <header class="cab"><span class="cod">// interativo · a viagem de um “Oi!”</span><h2 class="tit enx">As camadas em ação 🏢</h2></header>
+    <div class="it pred" id="cmA" style="left:96px"></div>
+    <div class="it pred" id="cmB" style="left:1124px"></div>
+    <div class="it" id="cmMeio" style="left:500px;top:280px;width:600px;height:420px"><button class="btn" id="cmGo" style="position:absolute;left:150px;top:40px;width:300px;text-align:center">✉️ Mandar “Oi!”</button></div>
+    <p class="msg" id="cmMsg">A mensagem <b>desce</b> os andares no celular da Ana, <b>viaja</b> pelo ar e <b>sobe</b> os andares no celular do Beto.</p>
+  </section>
+
   <!-- 14 QUIZ 4 -->
   <section class="slide quiz" id="quiz4" data-nome="Quiz 4">
     <div class="qz-cod">// QUIZ RELÂMPAGO 4</div>
@@ -242,11 +283,17 @@
   <!-- 15 IoT -->
   <section class="slide" id="iot" data-nome="E o IoT?">
     <div class="pergunta" style="font-size:110px"><span class="en">IoT =</span> <em class="en" style="--d:200">Internet das Coisas</em></div>
-    <div class="grade3" style="top:520px">
+    <div class="grade3" style="top:420px">
       <div class="card canto" data-s="1"><div class="icw" data-ic="lampada"></div><h3>Casa inteligente</h3><p>Lâmpada que acende pelo celular ou pela voz.</p></div>
       <div class="card canto" data-s="2"><div class="icw" data-ic="relogio"></div><h3>Saúde</h3><p>Relógio que mede batimentos e manda pro app.</p></div>
       <div class="card canto" data-s="3"><div class="icw" data-ic="alvo"></div><h3>Indústria e campo</h3><p>Sensor avisa a máquina quebrando ou a planta com sede.</p></div>
     </div>
+  </section>
+
+  <section class="slide" id="iotv" data-nome="Acorde as coisas">
+    <header class="cab"><span class="cod">// interativo · transforme em IoT</span><h2 class="tit enx">Acorde as coisas! ✨</h2></header>
+    <div class="it area" id="ivArea"></div>
+    <p class="msg" id="ivMsg">Estas coisas estão “dormindo” 😴. Clique para dar a elas <b>sensor + internet</b> e virar <b>IoT</b>!</p>
   </section>
 
   <!-- 16 QUIZ FINAL -->
@@ -350,6 +397,78 @@ Deck.on("fim",{entra(){ document.getElementById("pontos").textContent=acertos.si
   desenha();
   Deck.on("rede",{entra(){ timer=setInterval(tick,350); }, sai(){ clearInterval(timer); }});
 })();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id), espera=ms=>new Promise(r=>setTimeout(r,ms));
+document.querySelectorAll('.it').forEach(el=>['click','pointerdown','pointerup'].forEach(t=>el.addEventListener(t,e=>e.stopPropagation())));
+function dv(pai,x,y,w,h,ic,nome,sub,tag){ const d=document.createElement(tag||'div'); d.className='dv'; d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`; d.innerHTML=`<span>${ic}</span>${nome}${sub?`<small>${sub}</small>`:''}`; pai.appendChild(d); return d; }
+function cx(e){ return [parseFloat(e.style.left)+parseFloat(e.style.width)/2, parseFloat(e.style.top)+parseFloat(e.style.height)/2]; }
+function fio(pai,a,b){ const [x1,y1]=cx(a),[x2,y2]=cx(b); const f=document.createElement('div'); f.className='fio2'; f.style.cssText=`left:${x1}px;top:${y1-3}px;width:${Math.hypot(x2-x1,y2-y1)}px;transform:rotate(${Math.atan2(y2-y1,x2-x1)}rad)`; pai.prepend(f); return f; }
+function voaXY(pai,x1,y1,x2,y2,emo,ms){ ms=ms||900; const v=document.createElement('div'); v.className='voa'; v.textContent=emo; pai.appendChild(v);
+ v.animate([{left:x1-22+'px',top:y1-22+'px',transform:'scale(.4)',opacity:0},{offset:.15,opacity:1,transform:'scale(1)'},{left:(x1+x2)/2-22+'px',top:Math.min(y1,y2)-80+'px',offset:.5,transform:'scale(1.25) rotate(14deg)'},{left:x2-22+'px',top:y2-22+'px',transform:'scale(.7)',opacity:1}],{duration:ms,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'});
+ return new Promise(r=>setTimeout(()=>{v.remove(); r();},ms)); }
+function voa(pai,a,b,emo,ms){ const [x1,y1]=cx(a),[x2,y2]=cx(b); return voaXY(pai,x1,y1,x2,y2,emo,ms); }
+function balao(pai,txt,x,y,ms){ const b=document.createElement('div'); b.className='balao'; b.textContent=txt; b.style.left=x+'px'; b.style.top=y+'px'; pai.appendChild(b); b.animate([{transform:'scale(0)',opacity:0},{transform:'none',opacity:1}],{duration:350,easing:'cubic-bezier(.34,1.56,.64,1)'}); setTimeout(()=>b.remove(),ms||1500); }
+function pula(el){ el.animate([{transform:'scale(1.15)'},{transform:'none'}],{duration:350,easing:'cubic-bezier(.34,1.56,.64,1)'}); }
+function noPalco(el,sid){ const r=el.getBoundingClientRect(), s=$(sid).getBoundingClientRect(), k=s.width/1600; return [(r.left-s.left+r.width/2)/k,(r.top-s.top+r.height/2)/k]; }
+addEventListener('deck:entra',e=>{ e.detail.slide.querySelectorAll('.it .dv').forEach((d,i)=>{ d.classList.remove('mola'); void d.offsetWidth; d.style.animationDelay=(150+i*70)+'ms'; d.classList.add('mola'); setTimeout(()=>{d.classList.remove('mola'); d.style.animationDelay='';},1200+i*70); }); });
+
+/* CAPA: rede viva */
+const cv=$('cpVis'); const CP=[['📱',30,40],['💻',350,20],['📺',420,250],['💡',300,450],['⌚',30,430],['🎮',0,230]];
+const cd=CP.map(c=>{ const d=dv(cv,c[1],c[2],130,110,c[0],''); d.classList.add('flutua'); d.style.animationDelay=Math.random()*2+'s'; return d; });
+const wifi=dv(cv,200,220,160,140,'📶','Wi-Fi',''); cd.forEach(d=>fio(cv,d,wifi));
+let capT; Deck.on('capa',{entra(){ clearInterval(capT); capT=setInterval(()=>{ const a=cd[Math.floor(Math.random()*cd.length)]; const ida=Math.random()<.5; voa(cv,ida?a:wifi,ida?wifi:a,['✉️','📦','🎬','💬'][Math.floor(Math.random()*4)],900); },600); }, sai(){ clearInterval(capT); }});
+
+/* CASA */
+const ca=$('caArea'); const rot=dv(ca,385,250,130,110,'📶','Roteador','Wi-Fi');
+const CO=[['📱','Celular',80,200,'Mensagens, vídeos, redes sociais.'],['📺','TV',230,200,'Netflix e YouTube na sala.'],['🎮','Videogame',580,200,'Jogar online com os amigos.'],['💻','Notebook',720,200,'Estudar e trabalhar.'],['💡','Lâmpada',80,390,'Acende pelo celular: isso já é IoT! ✨'],['📷','Câmera',230,390,'Mostra a porta de casa no celular.'],['🔊','Caixa de som',580,390,'“Alexa, toca música!”'],['🧊','Geladeira',720,390,'Avisa que a porta ficou aberta.']];
+let caN=0; const cab=CO.map(c=>{ const b=dv(ca,c[2],c[3],120,110,c[0],c[1],'','button'); b.classList.add('dorme'); b.onclick=async()=>{ if(!b.classList.contains('dorme')) { pula(b); return; } b.classList.remove('dorme'); const f=fio(ca,b,rot); f.classList.add('on'); caN++; $('caN').textContent=caN; pula($('caN')); $('caMsg').innerHTML=`${c[0]} <b>${c[1]}</b>: ${c[4]}`; await voa(ca,b,rot,'✉️',600); rot.classList.add('on'); await voa(ca,rot,b,'📦',600); rot.classList.remove('on'); f.classList.remove('on');
+ if(caN===CO.length){ $('caMsg').innerHTML='🎉 <b>8 aparelhos</b> conversando pelo mesmo roteador: <b>isso é uma rede!</b>'; confete($('casa'),1280,380); } }; return b; });
+let caT; Deck.on('casa',{entra(){ caN=0; $('caN').textContent='0'; cab.forEach(b=>b.classList.add('dorme')); ca.querySelectorAll('.fio2').forEach(f=>f.remove()); $('caMsg').innerHTML='👈 Clique nas coisas da casa para <b>ligar no Wi-Fi</b>.';
+ clearInterval(caT); caT=setInterval(()=>{ const on=cab.filter(b=>!b.classList.contains('dorme')); if(on.length<2) return; const a=on[Math.floor(Math.random()*on.length)]; voa(ca,a,rot,'·',500); },700); }, sai(){ clearInterval(caT); }});
+
+/* CLIENTE-SERVIDOR: restaurante */
+const cs=$('csVis'); const srv=dv(cs,400,150,200,170,'🍳','Servidor','a cozinha'); const cls=[['📱','Você'],['💻','Ana'],['📺','TV da sala']].map((c,i)=>dv(cs,0,i*145,170,120,c[0],c[1],'cliente'));
+cls.forEach(c=>fio(cs,c,srv)); let csOc=false;
+async function pedido(c,emo){ c.classList.add('on'); await voa(cs,c,srv,'🧾',800); c.classList.remove('on'); srv.classList.add('on'); const [x,y]=cx(srv); balao(cs,'preparando… 👨‍🍳',x-80,y-130,900); await espera(900); srv.classList.remove('on'); await voa(cs,srv,c,emo,800); pula(c); }
+$('csF').onclick=async()=>{ if(csOc) return; csOc=true; await pedido(cls[0],'🎬'); csOc=false; };
+$('csT').onclick=async()=>{ if(csOc) return; csOc=true; await Promise.all(cls.map((c,i)=>espera(i*250).then(()=>pedido(c,['🎬','📸','📺'][i])))); csOc=false; };
+
+/* P2P: roda de amigos */
+const pp=$('ppVis'); const AM=['🧑','👧','👦','👩','🧒','👨'].map((e,i)=>{ const a=i/6*Math.PI*2-Math.PI/2; return dv(pp,312+Math.cos(a)*200-55,225+Math.sin(a)*190-45,110,90,e,'','','button'); });
+for(let i=0;i<6;i++) for(let j=i+1;j<6;j++){ const f=fio(pp,AM[i],AM[j]); f.style.opacity=.45; }
+const FIG=['🃏','⚽','🦁','🚀','🌈'];
+async function troca(i){ let j; do{ j=Math.floor(Math.random()*6);}while(j===i); AM[i].classList.add('on'); await voa(pp,AM[i],AM[j],FIG[Math.floor(Math.random()*5)],750); AM[i].classList.remove('on'); AM[j].classList.add('ok'); setTimeout(()=>AM[j].classList.remove('ok'),400); }
+AM.forEach((b,i)=>b.onclick=()=>troca(i));
+let ppT; Deck.on('p2p',{entra(){ clearInterval(ppT); ppT=setInterval(()=>troca(Math.floor(Math.random()*6)),1400); }, sai(){ clearInterval(ppT); }});
+
+/* CAMADAS EM AÇÃO */
+const AND=[['📱','3 · Aplicativo','escreve a mensagem'],['🏷️','2 · Endereço','põe “de/para”'],['📶','1 · Físico','vira sinal no ar']];
+function predio(id,nome){ const p=$(id); const t=document.createElement('div'); t.style.cssText='position:absolute;left:0;top:-4px;width:100%;text-align:center;font:700 20px var(--mono);color:var(--acento2)'; t.textContent=nome; p.appendChild(t); return AND.map((a,i)=>dv(p,0,30+i*130,380,115,a[0],a[1],a[2])); }
+const fA=predio('cmA','📱 CELULAR DA ANA'), fB=predio('cmB','📱 CELULAR DO BETO'); let cmOc=false;
+function abs(d,id){ const [x,y]=cx(d); return [parseFloat($(id).style.left||getComputedStyle($(id)).left)+x, 280+y]; }
+async function cmVoa(a,ida,b,idb,emo,ms){ const [x1,y1]=abs(a,ida),[x2,y2]=abs(b,idb); await voaXY($('cam2'),x1,y1,x2,y2,emo,ms); }
+$('cmGo').onclick=async()=>{ if(cmOc) return; cmOc=true; const M=$('cmMsg'); [...fA,...fB].forEach(f=>f.classList.remove('on','ok'));
+ fA[0].classList.add('on'); M.innerHTML='✍️ <b>Andar 3 (Aplicativo)</b>: a Ana escreve “Oi!” no WhatsApp.'; await espera(1300);
+ await cmVoa(fA[0],'cmA',fA[1],'cmA','✉️',700); fA[0].classList.remove('on'); fA[1].classList.add('on'); M.innerHTML='🏷️ <b>Andar 2 (Endereço)</b>: coloca a etiqueta “de: Ana · para: Beto”.'; await espera(1300);
+ await cmVoa(fA[1],'cmA',fA[2],'cmA','🏷️',700); fA[1].classList.remove('on'); fA[2].classList.add('on'); M.innerHTML='📶 <b>Andar 1 (Físico)</b>: vira <b>sinal</b> e viaja pelo ar/cabo…'; await espera(900);
+ await cmVoa(fA[2],'cmA',fB[2],'cmB','〰️',1300); fA[2].classList.remove('on'); fB[2].classList.add('on'); M.innerHTML='📶 O celular do Beto <b>recebe o sinal</b> no andar 1…'; await espera(1000);
+ await cmVoa(fB[2],'cmB',fB[1],'cmB','🏷️',700); fB[2].classList.remove('on'); fB[1].classList.add('on'); M.innerHTML='🏷️ Andar 2 lê a etiqueta: “para: Beto”… <b>é pra mim!</b>'; await espera(1300);
+ await cmVoa(fB[1],'cmB',fB[0],'cmB','✉️',700); fB[1].classList.remove('on'); fB[0].classList.add('ok'); M.innerHTML='💬 Andar 3 mostra na tela: <b>“Oi!”</b>. Cada andar fez <b>só a sua parte</b>! 🏢';
+ const [x,y]=abs(fB[0],'cmB'); balao($('cam2'),'💬 Oi!',x-40,y-100,2500); confete($('cam2'),x,y); cmOc=false; };
+Deck.on('cam2',{entra(){ [...fA,...fB].forEach(f=>f.classList.remove('on','ok')); $('cmMsg').innerHTML='A mensagem <b>desce</b> os andares no celular da Ana, <b>viaja</b> pelo ar e <b>sobe</b> os andares no celular do Beto.'; }});
+
+/* ACORDE AS COISAS */
+const iv=$('ivArea'); const nuv=dv(iv,560,0,240,130,'☁️','Internet','nuvem'), cel=dv(iv,1180,0,228,130,'📱','App no celular','');
+fio(iv,nuv,cel);
+const OB=[['💡','Lâmpada','💡 “Acendi às 19h!”','Liga e desliga pelo celular, até de longe.'],['⌚','Relógio','❤️ “82 batimentos”','Mede o coração e manda pro app.'],['🌱','Vaso','💧 “Estou com sede!”','Avisa quando a planta precisa de água.'],['🚪','Porta','🚪 “Alguém abriu!”','Avisa quando a porta abre.'],['🚗','Carro','📍 “Estou na escola”','Mostra onde o carro está.'],['🐶','Coleira','🐾 “Passeando no parque”','Mostra onde o cachorro anda.']];
+let ivN=0; const ob=OB.map((o,i)=>{ const b=dv(iv,i*236,250,200,170,o[0],o[1],'😴 comum','button'); b.classList.add('dorme'); b.onclick=async()=>{ const nova=b.classList.contains('dorme'); if(nova){ b.classList.remove('dorme'); b.querySelector('small').textContent='📡 IoT!'; fio(iv,b,nuv).classList.add('on','obf'); ivN++; }
+ b.classList.add('on'); $('ivMsg').innerHTML=`${o[0]} <b>${o[1]} inteligente</b>: ${o[3]}`; await voa(iv,b,nuv,'📡',700); b.classList.remove('on'); nuv.classList.add('on'); await voa(iv,nuv,cel,'💬',700); nuv.classList.remove('on'); const [x,y]=cx(cel); balao(iv,o[2],x-150,y+70,1800); pula(cel);
+ if(nova&&ivN===OB.length){ $('ivMsg').innerHTML='🎉 Todas acordaram! <b>Coisas comuns + sensor + internet = IoT.</b>'; confete($('iotv'),800,400); } }; return b; });
+Deck.on('iotv',{entra(){ ivN=0; ob.forEach(b=>{ b.classList.add('dorme'); b.querySelector('small').textContent='😴 comum'; }); iv.querySelectorAll('.obf').forEach(f=>f.remove()); $('ivMsg').innerHTML='Estas coisas estão “dormindo” 😴. Clique para dar a elas <b>sensor + internet</b> e virar <b>IoT</b>!'; }});
+})();
+
 </script>
 </body>
 </html>
