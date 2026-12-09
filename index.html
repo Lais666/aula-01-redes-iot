@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 01 — O que é uma rede? | Arquitetura de Redes com IoT</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  body { --acento:#0A8A94; --acento2:#C26A00; }
+  .bgimg { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg,rgba(240,240,236,.97) 0%,rgba(240,240,236,.85) 40%,rgba(240,240,236,0) 75%); }
+  #capa .olho { left:96px; top:250px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento2); }
+  #capa h1 { left:88px; top:300px; font-size:150px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:640px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:790px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  .pergunta { left:96px; top:220px; width:1408px; font:400 130px/1.02 var(--tit); text-transform:uppercase; }
+  .pergunta em { font-style:normal; color:var(--acento); }
+  .rodape { left:96px; top:720px; width:1300px; font:500 32px/1.4 var(--txt); color:var(--tinta2); }
+
+  .col-txt { left:96px; top:300px; width:720px; }
+  .col-txt p { font:500 32px/1.45 var(--txt); margin:0 0 28px; }
+  .col-txt b { color:var(--acento); }
+  .col-img { left:880px; top:280px; width:624px; height:520px; }
+  .col-img img { width:100%; height:100%; object-fit:cover; }
+
+  .def { left:96px; top:300px; width:1408px; font:600 54px/1.3 var(--txt); }
+  .def mark { background:linear-gradient(transparent 60%, rgba(10,138,148,.28) 0); color:inherit; }
+  .ana { top:560px; width:440px; }
+  .grade3 { left:96px; top:300px; width:1408px; }
+  .grade3 .card p, .grade2 .card p { font-size:24px; }
+
+  /* rede viva (interativa) */
+  #rede svg { left:96px; top:270px; width:1000px; height:560px; }
+  #rede .lado { left:1150px; top:300px; width:354px; }
+  .btn { display:block; width:100%; margin:0 0 18px; padding:22px 24px; font:700 26px/1 var(--txt); text-align:left; border:2px solid var(--tinta); background:#fff; border-radius:14px; cursor:pointer; transition:transform .2s var(--ease), background .2s; }
+  .btn:hover { transform:translateX(6px); }
+  .btn.on { background:var(--tinta); color:#fff; }
+  .no circle { fill:#fff; stroke:var(--tinta); stroke-width:3; }
+  .no.srv circle { fill:var(--acento2); stroke:var(--acento2); }
+  .no text { font:700 18px var(--mono); text-anchor:middle; }
+  .fio { stroke:var(--cinza); stroke-width:3; transition:opacity .5s; }
+  .pac { fill:var(--acento); }
+  #rede .expl { font:500 24px/1.4 var(--txt); color:var(--tinta2); margin-top:12px; }
+
+  /* camadas */
+  .pilha { left:96px; top:290px; width:820px; }
+  .camada { display:flex; align-items:center; gap:24px; height:110px; margin-bottom:14px; padding:0 32px; border-radius:16px; color:#fff; font:700 32px/1 var(--txt); }
+  .camada small { font:500 22px/1.2 var(--txt); opacity:.9; }
+  .camada span.n { font:400 56px/1 var(--tit); }
+
+  /* quiz */
+  .qz-cod { left:96px; top:110px; font:700 22px/1 var(--mono); letter-spacing:.25em; color:var(--acento2); }
+  .qz-p { left:96px; top:160px; width:1408px; font:400 76px/1.05 var(--tit); text-transform:uppercase; }
+  .qz-ops { left:96px; top:400px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .op { position:relative; padding:30px 34px 30px 100px; min-height:120px; background:#fff; border:3px solid var(--linha); border-radius:18px; font:600 30px/1.3 var(--txt); cursor:pointer; text-align:left; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .op::before { content:attr(data-l); position:absolute; left:28px; top:50%; transform:translateY(-50%); width:50px; height:50px; border-radius:50%; background:var(--tinta); color:#fff; font:700 26px/50px var(--mono); text-align:center; }
+  .op:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .op.certa { background:#e3f6ee; border-color:#14a06a; animation:pulo .5s var(--ease); }
+  .op.certa::before { content:"✓"; background:#14a06a; }
+  .op.errada { background:#fde8e8; border-color:#D7141D; animation:treme .4s; }
+  .op.errada::before { content:"✗"; background:#D7141D; }
+  .qz-fb { left:96px; top:800px; width:1408px; font:600 28px/1.3 var(--txt); opacity:0; transition:opacity .4s; }
+  .qz-fb.show { opacity:1; }
+  @keyframes pulo { 50% { transform:scale(1.04); } }
+  @keyframes treme { 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+  .confete { position:absolute; width:14px; height:14px; border-radius:3px; pointer-events:none; z-index:50; }
+  .placar { right:96px; top:100px; font:700 24px/1 var(--mono); color:var(--acento); }
+
+  /* comparação */
+  .cmp { left:96px; top:300px; width:1408px; border-collapse:collapse; font:500 28px/1.3 var(--txt); }
+  .cmp th { font:400 40px/1 var(--tit); text-align:left; padding:16px 20px; border-bottom:4px solid var(--tinta); }
+  .cmp td { padding:22px 20px; border-bottom:2px solid var(--linha); background:rgba(255,255,255,.6); }
+  .cmp td:first-child { font-weight:700; color:var(--tinta2); width:260px; }
+
+  #fim h1 { left:96px; top:250px; }
+  #fim .rodape { top:640px; }
+</style>
+</head>
+<body data-titulo="Arquitetura de Redes com IoT · Aula 01" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="bgimg zoom" src="img/capa.png" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 01 · ARQUITETURA DE REDES COM IOT</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>TUDO ESTÁ</span><span class="en destaque" style="--d:400">CONECTADO</span></h1>
+    <p class="sub en" style="--d:650">O que é uma rede, como as coisas “conversam” e onde entra a Internet das Coisas.</p>
+    <div class="term en term-cursor" style="--d:900">&gt; aperte → para começar</div>
+  </section>
+
+  <!-- 2 GANCHO -->
+  <section class="slide" id="gancho" data-nome="Pergunta">
+    <div class="pergunta"><span class="en">Quantas coisas</span><br><span class="en" style="--d:200">na sua casa estão</span><br><em class="en carimbo" style="--d:500">na internet?</em></div>
+    <p class="rodape" data-s="1">Celular, TV, videogame, câmera, lâmpada, até geladeira… Pense rápido e chute um número! 🤔</p>
+  </section>
+
+  <!-- 3 NUMEROS -->
+  <section class="slide" id="numeros" data-nome="Em números">
+    <header class="cab"><span class="cod">// o mundo conectado</span><h2 class="tit enx">Em números</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="pessoas"></div><b style="font:400 96px/1 var(--tit);color:var(--acento)" data-conta="5">0<small> bi</small></b><p>de pessoas usam a internet no mundo (≈ 2 de cada 3)</p></div>
+      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="raio"></div><b style="font:400 96px/1 var(--tit);color:var(--acento2)" data-conta="21">0<small> bi</small></b><p>de “coisas” IoT conectadas em 2025 (sensores, câmeras, relógios…)</p></div>
+      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="celular"></div><b style="font:400 96px/1 var(--tit);color:var(--acento)" data-conta="3">0<small>+</small></b><p>dispositivos conectados por pessoa, em média, nos países conectados</p></div>
+    </div>
+    <p class="rodape" style="top:780px;font-size:22px" data-s="1">Fontes: ITU/ONU (2024), IoT Analytics (2025), Cisco Annual Internet Report. Números arredondados.</p>
+  </section>
+
+  <!-- 4 O QUE É REDE -->
+  <section class="slide" id="rede-def" data-nome="O que é uma rede">
+    <header class="cab"><span class="cod">// 01 · definição</span><h2 class="tit enx">O que é uma rede?</h2></header>
+    <p class="def en" style="--d:200">Rede de computadores é quando <mark>dois ou mais aparelhos</mark> se ligam para <mark>trocar informações</mark> e <mark>dividir recursos</mark>.</p>
+    <div class="card canto ana" style="left:96px" data-s="1"><div class="icw" data-ic="conversa"></div><h3>Como uma conversa</h3><p>Duas pessoas + uma língua em comum = comunicação.</p></div>
+    <div class="card canto ana" style="left:580px" data-s="2"><div class="icw" data-ic="seta"></div><h3>Como os Correios</h3><p>Toda mensagem tem remetente, destinatário e um caminho.</p></div>
+    <div class="card canto ana" style="left:1064px" data-s="3"><div class="icw" data-ic="pasta"></div><h3>Dividir coisas</h3><p>Uma impressora ou um Wi-Fi para a família toda.</p></div>
+  </section>
+
+  <!-- 5 ARQUITETURA -->
+  <section class="slide" id="arq" data-nome="Arquitetura">
+    <header class="cab"><span class="cod">// 01 · arquitetura</span><h2 class="tit enx">E “arquitetura” de rede?</h2></header>
+    <div class="col-txt">
+      <p class="en" style="--d:150">Um arquiteto desenha a <b>planta da casa</b>: onde fica cada cômodo e como se chega neles.</p>
+      <p data-s="1">A <b>arquitetura de rede</b> é a planta da rede: <b>quem</b> se conecta, <b>como</b> se conecta e <b>quem manda</b> em quê.</p>
+      <p data-s="2">Hoje vamos ver 3 “plantas”: <b>Cliente-Servidor</b>, <b>P2P</b> e <b>Camadas</b>.</p>
+    </div>
+    <figure class="foto col-img zoom" style="--d:300;margin:0"><img src="img/capa.png" alt="" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--acento),var(--tinta))';this.remove()"><span class="tag">a planta da rede</span></figure>
+  </section>
+
+  <!-- 6 QUIZ 1 -->
+  <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 1</div>
+    <h2 class="qz-p en">Qual destes é uma rede?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A">Um notebook sozinho, sem Wi-Fi</button>
+      <button class="op en" style="--d:200" data-l="B" data-certa>Celular e TV ligados no mesmo Wi-Fi</button>
+      <button class="op en" style="--d:300" data-l="C">Uma calculadora</button>
+      <button class="op en" style="--d:400" data-l="D">Um pen drive na gaveta</button>
+    </div>
+    <p class="qz-fb" data-ok="Isso! Dois aparelhos trocando informação = rede. 🎉" data-no="Quase! Rede precisa de pelo menos DOIS aparelhos conversando."></p>
+  </section>
+
+  <!-- 7 CLIENTE-SERVIDOR -->
+  <section class="slide" id="cs" data-nome="Cliente-Servidor">
+    <header class="cab"><span class="cod">// 02 · cliente-servidor</span><h2 class="tit enx">Cliente-Servidor</h2></header>
+    <div class="col-txt">
+      <p class="en" style="--d:150">Pense num <b>restaurante</b>: você (cliente) <b>pede</b>, a cozinha (servidor) <b>prepara e entrega</b>.</p>
+      <p data-s="1"><b>Cliente</b> = quem pede (seu celular).<br><b>Servidor</b> = computador potente que responde (o da Netflix).</p>
+      <p data-s="2">Exemplos: Netflix, Instagram, Google, a Alexa falando com a nuvem.</p>
+    </div>
+    <figure class="foto col-img zoom" style="--d:300;margin:0"><img src="img/cliente-servidor.png" alt="" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--acento),var(--tinta))';this.remove()"><span class="tag">restaurante = cliente-servidor</span></figure>
+  </section>
+
+  <!-- 8 P2P -->
+  <section class="slide" id="p2p" data-nome="Peer-to-Peer">
+    <header class="cab"><span class="cod">// 03 · peer-to-peer</span><h2 class="tit enx">P2P: todo mundo é igual</h2></header>
+    <div class="col-txt">
+      <p class="en" style="--d:150">Agora imagine uma <b>roda de amigos</b> trocando figurinhas direto entre si. Ninguém é o “chefe”.</p>
+      <p data-s="1">No <b>P2P</b> (par-a-par), cada aparelho <b>pede e entrega</b> ao mesmo tempo.</p>
+      <p data-s="2">Exemplos: Torrent, Bluetooth entre celulares, Nearby Share/AirDrop.</p>
+    </div>
+    <figure class="foto col-img zoom" style="--d:300;margin:0"><img src="img/p2p.png" alt=""><span class="tag">roda de amigos = P2P</span></figure>
+  </section>
+
+  <!-- 9 REDE VIVA (interativo) -->
+  <section class="slide" id="rede" data-nome="Veja a rede funcionando">
+    <header class="cab"><span class="cod">// interativo</span><h2 class="tit enx">Veja a rede funcionando</h2></header>
+    <svg viewBox="0 0 1000 560" id="redeSvg"></svg>
+    <div class="lado">
+      <button class="btn on" data-modo="cs">🍽️ Cliente-Servidor</button>
+      <button class="btn" data-modo="p2p">🤝 Peer-to-Peer</button>
+      <button class="btn" data-modo="cai">💥 Derrubar o servidor</button>
+      <p class="expl" id="redeExpl">Todos os pedidos passam pelo servidor (laranja).</p>
+    </div>
+  </section>
+
+  <!-- 10 COMPARAÇÃO -->
+  <section class="slide" id="cmp" data-nome="Comparando">
+    <header class="cab"><span class="cod">// lado a lado</span><h2 class="tit enx">Quem ganha?</h2></header>
+    <table class="cmp">
+      <tr class="en"><th></th><th>Cliente-Servidor</th><th>P2P</th></tr>
+      <tr data-s="1"><td>Quem manda</td><td>O servidor (centro)</td><td>Ninguém — todos iguais</td></tr>
+      <tr data-s="2"><td>Ponto forte</td><td>✓ Organizado e seguro</td><td>✓ Barato, sem centro</td></tr>
+      <tr data-s="3"><td>Ponto fraco</td><td>✗ Servidor caiu = tudo para</td><td>✗ Difícil controlar e proteger</td></tr>
+      <tr data-s="4"><td>Exemplo</td><td>Netflix, banco, Instagram</td><td>Torrent, Bluetooth</td></tr>
+    </table>
+  </section>
+
+  <!-- 11 QUIZ 2 -->
+  <section class="slide quiz" id="quiz2" data-nome="Quiz 2">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 2</div>
+    <h2 class="qz-p en">Você assiste uma série na Netflix. Que arquitetura é essa?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A" data-certa>Cliente-Servidor</button>
+      <button class="op en" style="--d:200" data-l="B">Peer-to-Peer</button>
+      <button class="op en" style="--d:300" data-l="C">Nenhuma, é mágica</button>
+      <button class="op en" style="--d:400" data-l="D">Bluetooth</button>
+    </div>
+    <p class="qz-fb" data-ok="Certíssimo! Seu celular (cliente) pede e o servidor da Netflix entrega. 🍿" data-no="Ops! Você PEDE o vídeo e um servidor central ENTREGA: Cliente-Servidor."></p>
+  </section>
+
+  <!-- 12 QUIZ 3 -->
+  <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 3</div>
+    <h2 class="qz-p en">Você manda uma foto por Bluetooth pro celular do amigo. E agora?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A">Cliente-Servidor</button>
+      <button class="op en" style="--d:200" data-l="B" data-certa>Peer-to-Peer</button>
+      <button class="op en" style="--d:300" data-l="C">Rede em camadas</button>
+      <button class="op en" style="--d:400" data-l="D">Precisa de internet</button>
+    </div>
+    <p class="qz-fb" data-ok="Boa! Um celular fala direto com o outro, sem chefe no meio. 🤝" data-no="Não foi dessa vez! Foi direto de um para o outro: P2P."></p>
+  </section>
+
+  <!-- 13 CAMADAS -->
+  <section class="slide" id="camadas" data-nome="Rede em camadas">
+    <header class="cab"><span class="cod">// 04 · camadas</span><h2 class="tit enx">Rede em camadas</h2></header>
+    <div class="pilha">
+      <div class="camada sobe" data-s="3" style="background:var(--acento)"><span class="n">3</span><div>Aplicativo<br><small>O que você vê: WhatsApp, YouTube</small></div></div>
+      <div class="camada sobe" data-s="2" style="background:var(--acento2)"><span class="n">2</span><div>Transporte / Endereço<br><small>Para onde vai e se chegou inteiro</small></div></div>
+      <div class="camada sobe" data-s="1" style="background:var(--tinta)"><span class="n">1</span><div>Físico<br><small>Cabo, Wi-Fi, sinal elétrico</small></div></div>
+    </div>
+    <div class="card canto en" style="left:970px;top:290px;width:534px;--d:200"><div class="icw" data-ic="livro"></div><h3>Como um prédio</h3><p>Cada andar tem <b>uma função</b>. Um andar só fala com o de cima e o de baixo. Se der problema, você sabe <b>em qual andar</b> procurar.</p></div>
+    <p class="rodape" style="left:970px;top:640px;width:534px;font-size:26px" data-s="4">Vamos aprofundar isso na aula de <b>TCP/IP</b>! 🔜</p>
+  </section>
+
+  <!-- 14 QUIZ 4 -->
+  <section class="slide quiz" id="quiz4" data-nome="Quiz 4">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 4</div>
+    <h2 class="qz-p en">Por que dividir a rede em camadas?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A">Pra ficar mais bonito</button>
+      <button class="op en" style="--d:200" data-l="B">Pra internet ficar mais cara</button>
+      <button class="op en" style="--d:300" data-l="C" data-certa>Cada parte cuida de uma tarefa e é fácil achar problemas</button>
+      <button class="op en" style="--d:400" data-l="D">Porque é obrigatório por lei</button>
+    </div>
+    <p class="qz-fb" data-ok="Exato! Organização: cada andar do prédio tem sua função. 🏢" data-no="Hmm… a ideia é ORGANIZAR: cada camada tem uma tarefa."></p>
+  </section>
+
+  <!-- 15 IoT -->
+  <section class="slide" id="iot" data-nome="E o IoT?">
+    <div class="pergunta" style="font-size:110px"><span class="en">IoT =</span> <em class="en" style="--d:200">Internet das Coisas</em></div>
+    <div class="grade3" style="top:520px">
+      <div class="card canto" data-s="1"><div class="icw" data-ic="lampada"></div><h3>Casa inteligente</h3><p>Lâmpada que acende pelo celular ou pela voz.</p></div>
+      <div class="card canto" data-s="2"><div class="icw" data-ic="relogio"></div><h3>Saúde</h3><p>Relógio que mede batimentos e manda pro app.</p></div>
+      <div class="card canto" data-s="3"><div class="icw" data-ic="alvo"></div><h3>Indústria e campo</h3><p>Sensor avisa a máquina quebrando ou a planta com sede.</p></div>
+    </div>
+  </section>
+
+  <!-- 16 QUIZ FINAL -->
+  <section class="slide quiz" id="quiz5" data-nome="Quiz final">
+    <div class="qz-cod">// DESAFIO FINAL</div>
+    <h2 class="qz-p en">Qual destes é um exemplo de IoT?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A">Um livro de papel</button>
+      <button class="op en" style="--d:200" data-l="B" data-certa>Uma câmera de segurança que manda vídeo pro celular</button>
+      <button class="op en" style="--d:300" data-l="C">Um ventilador comum</button>
+      <button class="op en" style="--d:400" data-l="D">Uma caneta</button>
+    </div>
+    <p class="qz-fb" data-ok="Mandou bem! Uma “coisa” conectada enviando dados = IoT. 📷" data-no="Quase! IoT é um objeto do dia a dia que se CONECTA à internet."></p>
+  </section>
+
+  <!-- 17 RESUMO -->
+  <section class="slide" id="resumo" data-nome="Resumo">
+    <header class="cab"><span class="cod">// resumo</span><h2 class="tit enx">Levando pra casa</h2></header>
+    <ul class="lista" style="left:96px;top:300px;width:1408px">
+      <li data-s="1"><b>Rede</b> = aparelhos trocando informação.</li>
+      <li data-s="2"><b>Cliente-Servidor</b> = restaurante: um pede, outro entrega.</li>
+      <li data-s="3"><b>P2P</b> = roda de amigos: todos pedem e entregam.</li>
+      <li data-s="4"><b>Camadas</b> = prédio: cada andar uma função.</li>
+      <li data-s="5"><b>IoT</b> = objetos do dia a dia conectados.</li>
+    </ul>
+  </section>
+
+  <!-- 18 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Você acertou</span><br><span class="en destaque" style="--d:200" id="pontos">0 de 5</span></h1>
+    <p class="rodape en" style="--d:500">Próxima aula: <b>topologias</b> — estrela, anel, árvore e malha. Até lá! 👋</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script>
+/* ===== QUIZ ===== */
+const acertos = new Set();
+const cores = ["#0A8A94","#C26A00","#D7141D","#14a06a","#111"];
+function confete(slide, x, y){
+  for(let i=0;i<40;i++){
+    const c=document.createElement("div"); c.className="confete";
+    c.style.background=cores[i%cores.length]; c.style.left=x+"px"; c.style.top=y+"px";
+    slide.appendChild(c);
+    const a=Math.random()*Math.PI*2, v=200+Math.random()*350;
+    c.animate([{transform:"translate(0,0) rotate(0)",opacity:1},
+      {transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+300}px) rotate(${Math.random()*720}deg)`,opacity:0}],
+      {duration:1300+Math.random()*600,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>c.remove();
+  }
+}
+document.querySelectorAll(".quiz").forEach(q=>{
+  const fb=q.querySelector(".qz-fb");
+  q.querySelectorAll(".op").forEach(op=>op.addEventListener("click",e=>{
+    e.stopPropagation();
+    if(q.dataset.feito) return;
+    q.dataset.feito=1;
+    const ok=op.hasAttribute("data-certa");
+    op.classList.add(ok?"certa":"errada");
+    if(!ok) setTimeout(()=>q.querySelector("[data-certa]").classList.add("certa"),500);
+    fb.textContent=ok?fb.dataset.ok:fb.dataset.no; fb.classList.add("show");
+    if(ok){ acertos.add(q.id); const r=op.getBoundingClientRect(), s=q.getBoundingClientRect(), k=s.width/1600;
+      confete(q,(r.left-s.left+r.width/2)/k,(r.top-s.top+r.height/2)/k); }
+  }));
+});
+Deck.on("fim",{entra(){ document.getElementById("pontos").textContent=acertos.size+" de 5 🎯"; }});
+
+/* ===== REDE VIVA ===== */
+(function(){
+  const svg=document.getElementById("redeSvg"), NS="http://www.w3.org/2000/svg";
+  const srv={x:500,y:280}, cli=[]; const N=7;
+  for(let i=0;i<N;i++){ const a=i/N*Math.PI*2-Math.PI/2; cli.push({x:500+Math.cos(a)*230,y:280+Math.sin(a)*230}); }
+  const nomes=["📱","💻","📺","🎮","💡","📷","⌚"];
+  let modo="cs", fios=[], timer=null;
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const gF=el("g",{}), gP=el("g",{}), gN=el("g",{}); svg.append(gF,gP,gN);
+  function desenha(){
+    gF.innerHTML=""; gN.innerHTML="";
+    if(modo==="p2p"){ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++) gF.append(el("line",{class:"fio",x1:cli[i].x,y1:cli[i].y,x2:cli[j].x,y2:cli[j].y,opacity:.5})); }
+    else cli.forEach(c=>gF.append(el("line",{class:"fio",x1:c.x,y1:c.y,x2:srv.x,y2:srv.y,"stroke-dasharray":modo==="cai"?"6 10":""})));
+    if(modo!=="p2p"){ const g=el("g",{class:"no srv"}); g.append(el("circle",{cx:srv.x,cy:srv.y,r:58,opacity:modo==="cai"?.25:1}));
+      const t=el("text",{x:srv.x,y:srv.y+8,fill:"#fff"}); t.textContent=modo==="cai"?"💥":"SERVIDOR"; if(modo==="cai")t.setAttribute("font-size","50"); g.append(t); gN.append(g); }
+    cli.forEach((c,i)=>{ const g=el("g",{class:"no"}); g.append(el("circle",{cx:c.x,cy:c.y,r:40}));
+      const t=el("text",{x:c.x,y:c.y+11,"font-size":"30"}); t.textContent=nomes[i]; g.append(t); gN.append(g); });
+  }
+  function pacote(a,b,cor){
+    const p=el("circle",{r:10,class:"pac",fill:cor||"#0A8A94"}); gP.append(p);
+    p.animate([{transform:`translate(${a.x}px,${a.y}px)`},{transform:`translate(${b.x}px,${b.y}px)`}],{duration:900,easing:"ease-in-out"}).onfinish=()=>p.remove();
+  }
+  function tick(){
+    if(modo==="cai") return;
+    const i=Math.floor(Math.random()*N);
+    if(modo==="cs"){ pacote(cli[i],srv); setTimeout(()=>pacote(srv,cli[i],"#C26A00"),900); }
+    else { let j; do{j=Math.floor(Math.random()*N)}while(j===i); pacote(cli[i],cli[j]); }
+  }
+  const textos={cs:"Todos os pedidos passam pelo servidor (laranja).",p2p:"Cada aparelho fala direto com qualquer outro. Sem chefe!",cai:"Servidor caiu → ninguém recebe nada. Esse é o ponto fraco do cliente-servidor!"};
+  document.querySelectorAll("#rede .btn").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation(); modo=b.dataset.modo;
+    document.querySelectorAll("#rede .btn").forEach(x=>x.classList.toggle("on",x===b));
+    document.getElementById("redeExpl").textContent=textos[modo]; desenha();
+  }));
+  desenha();
+  Deck.on("rede",{entra(){ timer=setInterval(tick,350); }, sai(){ clearInterval(timer); }});
+})();
+</script>
+</body>
+</html>
